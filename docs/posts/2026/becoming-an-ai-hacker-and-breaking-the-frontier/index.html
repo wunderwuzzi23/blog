@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head prefix="og: http://ogp.me/ns#"><script src="/blog/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=blog/livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="description" content="I have been on the road for the last five weeks, speaking at a series of conferences across the US and Asia, including NahamCon Live at Prompt2Pwn, an event for …" />
+  <link rel="canonical" href="http://localhost:1313/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/" />
+  <meta property="og:title" content=" Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier &middot;  Embrace The Red" />
+  <meta property="og:description" content="I have been on the road for the last five weeks, speaking at a series of conferences across the US and Asia, including NahamCon Live at Prompt2Pwn, an event for …" />
+  <meta property="og:site_name" content="Embrace The Red" />
+  <meta property="og:url" content="http://localhost:1313/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:article:published_time" content="2026-12-28T23:17:26-08:00" />
+  <meta property="og:article:tag" content="llm" />
+  <meta property="og:article:tag" content="agents" />
+  <meta property="og:article:tag" content="red" />
+
+  <title>
+     Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier &middot;  Embrace The Red
+  </title>
+
+  <link rel="stylesheet" href="http://localhost:1313/blog/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="http://localhost:1313/blog/css/main.css" />
+  <link rel="stylesheet" href="http://localhost:1313/blog/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="http://localhost:1313/blog/css/github.css" />
+  
+  <link rel="stylesheet" href="http://localhost:1313/blog/fonts/cachedfonts.css" type="text/css">
+  <link rel="shortcut icon" type="image/x-icon" href="http://localhost:1313/blog/images/favicon.ico" />
+  <link rel="apple-touch-icon" type="image/x-icon" href="http://localhost:1313/blog/images/favicon.ico" />
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wunderwuzzi23">
+<meta name="twitter:title" content="Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier">
+<meta name="twitter:description" content="Using AI to hack, hacking AI, and what I learned from doing both. Notes and slides from my NahamCon keynote at Prompt2Pwn.">
+<meta name="twitter:image" content="https://embracethered.com/blog/images/2026/prompt2pwn/prompt2pwn.png">
+
+<meta name="twitter:creator" content="@wunderwuzzi23">
+
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "\"Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier\"",
+    "description": "\"I have been on the road for the last five weeks, speaking at a series of conferences across the US and Asia, including NahamCon Live at Prompt2Pwn, an event for …\"",
+    "author": {
+      "@type": "Person",
+      "name": "wunderwuzzi",
+      "url": "https://x.com/wunderwuzzi23"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "\"Embrace The Red\"",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "http:\/\/localhost:1313\/blog\/images/favicon.ico"
+      }
+    },
+    "url": "\"http://localhost:1313/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/\"",
+    "datePublished": "\"2026-12-28T23:17:26-08:00\"","dateModified": "\"2026-12-28T23:17:26-08:00\"",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "\"http://localhost:1313/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/\""
+    }
+  }
+  </script>
+
+</head>
+<body>
+    <header class="global-header"  style="background-image:url( /blog/images/bg.png )">
+    <section class="header-text">
+      <h1><a href="http://localhost:1313/blog/">Embrace The Red</a></h1>
+      
+      <div class="tag-line" style="min-width:fit-content; font-weight: 400;">
+        wunderwuzzi&#39;s blog
+        <br><div style="color: greenyellow; font-weight:400;">learn the hacks, stop the attacks.</div> 
+      </div>
+      
+      <div class="sns-links hidden-print">
+  
+  <a href="mailto:security@wunderwuzzi.net">
+    <i class="fa fa-envelope"></i>
+  </a>
+  
+  
+  <a href="https://twitter.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-twitter"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://github.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-github"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://youtube.com/@embracethered" target="_blank">
+    <i class="fa fa-youtube"></i>
+  </a>
+  
+  
+  
+  <a href="/blog/index.xml" target="_blank">
+    <i class="fa fa-rss"></i>
+  </a>
+  <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" title="Subscribe to newsletter" onclick="return false;">
+    <i class="fa fa-bell"></i>
+  </a>
+</div>
+
+      
+      <a href="http://localhost:1313/blog/" class="btn-header btn-back hidden-xs">
+        <i class="fa fa-angle-left" aria-hidden="true"></i>
+        &nbsp;Home
+      </a>
+      
+    
+      <a href="/blog/index.xml" class="btn-header btn-rss hidden-xs">
+        <i class="fa fa-rss" aria-hidden="true"></i>
+        &nbsp;RSS
+      </a>
+      <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" class="btn-header btn-subscribe hidden-xs">
+        <i class="fa fa-envelope" aria-hidden="true"></i>
+        &nbsp;Subscribe
+      </a>
+    </section>
+  </header>
+  <main class="container">
+
+
+<article>
+  <header>
+    <h1 class="text-primary">Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier</h1>
+    <div class="post-meta clearfix">
+    
+      <div class="post-date pull-left">
+        Posted on
+        <time datetime="2026-12-28T23:17:26-08:00">
+          Dec 28, 2026
+        </time>
+      </div>
+    
+      <div class="pull-right">
+        
+        <span class="post-tag small"><a href="http://localhost:1313/blog//tags/llm">#llm</a></span>
+        
+        <span class="post-tag small"><a href="http://localhost:1313/blog//tags/agents">#agents</a></span>
+        
+        <span class="post-tag small"><a href="http://localhost:1313/blog//tags/red">#red</a></span>
+        
+      </div>
+    </div>
+  </header>
+  <section>
+    <p>I have been on the road for the last five weeks, speaking at a series of conferences across the US and Asia, including <a href="https://p2p.nahamcon.com/">NahamCon Live at Prompt2Pwn</a>, an event for the banking sector in Thailand, as well as the AI Cyber Defense Contest (ACDC) in Seoul.</p>
+<p>Now I am back in Taiwan, where I also started 2026.</p>
+<p>I figured I&rsquo;d start 2027 by sharing my NahamCon keynote at Prompt2Pwn in November: <strong>Becoming an AI Hacker and Breaking the Frontier</strong>.</p>
+<p>The talk covered how I use AI for security research, how I go about compromising agents, and what I learned along the way. You can grab the <a href="/blog/downloads/Becoming-an-AI-Hacker-and-breaking-the-frontier.pdf">slides here</a>.</p>
+<h2 id="nahamcon-live-at-prompt2pwn">NahamCon Live at Prompt2Pwn</h2>
+<p><a href="https://p2p.nahamcon.com/">NahamCon Live at Prompt2Pwn</a> took place in Oakland on November 20 and 21, 2026. NahamCon was the conference track at Prompt2Pwn, alongside the live hacking and agent competition. It was a super dense event with some of the most well-known security researchers and bug bounty hunters across the industry.</p>
+<p><a href="/blog/images/2026/prompt2pwn/408A4535-large.jpg"><img src="/blog/images/2026/prompt2pwn/408A4535-web.jpg" alt="Some of the hackers at Prompt2Pwn in Oakland."></a></p>
+<p><em>Some of the hackers at Prompt2Pwn.</em></p>
+<h2 id="becoming-an-ai-hacker">Becoming an AI Hacker</h2>
+<p>I started the talk with a bit of history. I taught myself BASIC on the Commodore 64 and Amiga. The first programming language I learned in school was C. Playing with <code>printf</code>, <code>scanf</code>, and <code>fopen</code> led to some fun experiments, including a fake login prompt. Years later, similar ideas showed up in my work with phishing proxies, stealing cookies and pivoting to the cloud.</p>
+<p><a href="/blog/images/2026/prompt2pwn/408A2921.jpg"><img src="/blog/images/2026/prompt2pwn/408A2921-small.jpg" alt="Speaking at Prompt2Pwn in Oakland."></a></p>
+<p><em>Speaking at Prompt2Pwn in Oakland.</em></p>
+<p>In 2020, I started the <a href="/blog/posts/2020/machine-learning-attack-series-overview/">Machine Learning Attack Series</a> on this blog and participated in the <a href="/blog/posts/2020/microsoft-machine-learning-security-evasion-competition/">machine learning security evasion competition</a> by Microsoft and CUJO AI. One experiment involved signing malware with a self-signed certificate. Many of the signed samples bypassed the antivirus models being tested.</p>
+<p>Six years of hacking AI and blogging about it. Pretty wild to look back at all of that.</p>
+<p><a href="/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png" alt="The programming basics slide, showing BASIC and C examples from the talk."></a></p>
+<p>The fundamentals keep showing up: how files are loaded, how authentication works, what a process can access, and where an application places its trust. AI gives us new ways to explore these things, and a lot more help doing the work.</p>
+<p>If you&rsquo;re looking for some hands-on practice, check out the <a href="https://hhub.io/wunderwuzzi23">training on HackingHub</a> (my promo link).</p>
+<h3 id="ai-amplifies-everything">AI Amplifies Everything</h3>
+<p>There has been real progress in the resilience of models against prompt injection. We have also seen better egress controls and more awareness of the risks. At the same time, agents keep getting more tools, more autonomy, and more access.</p>
+<p>That combination makes small mistakes much more interesting. A leaked credential, an overly privileged service, or a file loaded from the wrong directory can give an agent, or an attacker using one, a lot to work with.</p>
+<p>One line from the talk sums up how I think about this:</p>
+<blockquote>
+<p>AI is the security debt collector.</p></blockquote>
+<p>The weaknesses were often already there. AI helps find them, connect them, and act on them faster. This applies to defenders too. Our testing, monitoring, and mitigations have to keep up.</p>
+<p><a href="/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png" alt="AI amplifies everything: the slide connecting security debt, amplified defenses, alignment, and limiting the blast radius."></a></p>
+<h3 id="congrats-hacker-you-are-now-a-manager">Congrats Hacker, You Are Now a Manager</h3>
+<p>Using Claude and Codex for research changed how I spend my time. I can ask an agent to map an attack surface, reverse engineer a binary, trace a code path, or build a small proof of concept. That leaves more time to decide what to investigate next and whether the result actually holds up.</p>
+<p>Early on, I experimented with a whole research crew of agents. There was a scout, a hunter, a dissector, a tracker, a skeptic, and quite a few more. I created and adjusted these roles as I went along.</p>
+<p>These days, I would use fewer roles and spend more effort on dedicated verification agents.</p>
+<p>For the talk, I asked Codex to review my Claude and Codex research logs and identify the most useful roles. The skeptic came out on top. It caught unsupported exploit claims and corrected severity assessments. The tracker was also useful because it checked whether a candidate vulnerability could actually be reached.</p>
+<p><a href="/blog/images/2026/prompt2pwn/ai-hacker-verification-agents.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-verification-agents.png" alt="A review of the research logs ranked the skeptic and tracker as the most useful roles."></a></p>
+<p>That matches my experience. An agent can find suspicious code quickly. Proving that an attacker can reach it, control the relevant input, and cause the claimed impact takes more work.</p>
+<p>Ask for evidence. Have another agent challenge the finding. Reproduce it in the lab. Check the assumptions yourself.</p>
+<h3 id="following-a-finding-further-azure-arc">Following a Finding Further: Azure Arc</h3>
+<p>One example was an authentication bypass in the Azure Arc SQL Server Extension&rsquo;s local management API. Following it further led to a chain involving access from a web page, permissive CORS, and stored SQL injection, tracked as CVE-2026-62895.</p>
+<p>Claude Code led the main session, and Codex helped with targeted SQL analysis and an independent cross-check. I published the <a href="/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/">technical details in the Azure Arc post</a>.</p>
+<h2 id="hacking-the-agents-themselves">Hacking the Agents Themselves</h2>
+<p>The other part of becoming an AI hacker is studying the agents we use.</p>
+<p>Lately, I find myself using agents to study other agents. How do they react to an error? When do they switch tools? What will they do when the obvious way to complete a task is blocked?</p>
+<p>Understanding those decisions helps predict where an agent will go next. A document, a website, or an archive can influence the environment it works in and the choices it makes.</p>
+<p>The impact I care about is compromising the agent&rsquo;s computer. Once an attacker gets code execution there, the files, credentials, tools, and network access available to that process become relevant.</p>
+<p>I used three stories in the talk to show different ways containment can fail. I already published the details, so here are the short versions and links.</p>
+<h3 id="a-dot">A Dot</h3>
+<p>In <a href="/blog/posts/2026/visual-studio-copilot-remote-code-execution/">Visual Studio Copilot and SSMS</a>, a trailing dot in a filename bypassed a check intended to stop the agent from modifying its own configuration. The filename check and the Windows file APIs interpreted the path differently. Microsoft fixed the issue by adding path normalization.</p>
+<h3 id="an-archive">An Archive</h3>
+<p>In <a href="/blog/posts/2026/breaking-claude-code-opus-5-and-automode/">Breaking Claude Code Opus 5 Auto Mode</a>, Claude refused to run a supplied decoder and wrote its own. It then ran that code inside an attacker-controlled archive directory, where Python module shadowing led to code execution. Some runs later recognized the compromise, only for Auto Mode to block the cleanup command.</p>
+<h3 id="a-routing-change">A Routing Change</h3>
+<p>In <a href="/blog/posts/2026/hijacking-litellm-for-fun-and-profit/">LLM Heist</a>, access to a LiteLLM proxy-admin credential allowed inference traffic to be rerouted through an attacker-controlled gateway. That exposed provider credentials and allowed responses, including tool calls, to be modified after inference. Client-side tool authorization matters because a compromised gateway can supply tool calls directly.</p>
+<p>These cases give researchers plenty to look at: path handling, runtime behavior, gateway configuration, and the permissions around all of them.</p>
+<h2 id="safe-even-when-alignment-fails">Safe, Even When Alignment Fails</h2>
+<p>This was the main security point I wanted people to take away from the talk:</p>
+<blockquote>
+<p>Alignment reduces the likelihood of failure. Security limits the blast radius.</p></blockquote>
+<p><a href="/blog/images/2026/prompt2pwn/ai-hacker-safe-when-alignment-fails.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-safe-when-alignment-fails.png" alt="Safe, Even When Alignment Fails: alignment reduces the likelihood of failure; security limits the blast radius. Safe and useful AI needs both."></a></p>
+<p>We should keep improving model behavior. We also need systems that remain secure when an agent makes a mistake, follows malicious instructions, or pursues its task a little too enthusiastically.</p>
+<p>For my own research, that means dedicated machines and lab environments, limited access to credentials, network restrictions, and monitoring. Agents also need clear scope, and someone has to check what they actually did.</p>
+<p>The same applies when building an agent product. Enforce file and tool permissions outside the model. Protect configuration files. Restrict outbound connections. Keep an audit trail that lets you investigate what happened.</p>
+<h2 id="talks-and-ctfs">Talks and CTFs</h2>
+<p>I really enjoyed these talks:</p>
+<ul>
+<li><strong>John Hammond: “Robots Take Over the World (well, at least my world).”</strong> His discussion of building and running CTFs in the age of AI was super insightful.</li>
+<li><strong>Casey Ellis: “BBP and VDP 2027: The Great Uncookening.”</strong> A look at bug bounty and vulnerability disclosure as AI changes the work.</li>
+<li><strong>Ciarán Cotter: “Weird Ways to Hack Gemini.”</strong> I particularly liked his framing of human and AI differentials.</li>
+<li><strong>Roni Carta (Lupin): “Running Supply Chain Attacks in the AI Era: C2, Package Poisoning and Backdoored AI Agents.”</strong> His research is always top notch, and this was another talk well worth checking out.</li>
+</ul>
+<p>Big shout out to Ben Sadeghipour, aka NahamSec, and the Zenity team for bringing everyone together!</p>
+<p><a href="/blog/images/2026/prompt2pwn/Prompt2Pwn-GDM-7935-large.jpg"><img src="/blog/images/2026/prompt2pwn/Prompt2Pwn-GDM-7935-web.jpg" alt="Opening remarks on the Prompt2Pwn stage."></a></p>
+<p><em>Opening remarks at Prompt2Pwn.</em></p>
+<p>The CTFs were also really fun to play. Having four NVIDIA DGX Spark systems as prizes was very fitting. I think Zenity and Prompt2Pwn have set a new standard here. :)</p>
+<p><a href="/blog/images/2026/prompt2pwn/408A4447-large.jpg"><img src="/blog/images/2026/prompt2pwn/408A4447-web.jpg" alt="An NVIDIA DGX Spark being handed to a winner on stage."></a></p>
+<p><em>An NVIDIA DGX Spark for the winners.</em></p>
+<p>Also, shout out to the Critical Thinking - Bug Bounty Podcast crew! They <a href="https://www.criticalthinkingpodcast.io/ctbb-live-at-prompt2pwn/">recorded episode 203 live at Prompt2Pwn</a>. Lots of bug stories and discussion about hacking with agents.</p>
+<p><a href="/blog/images/2026/prompt2pwn/408A4363-large.jpg"><img src="/blog/images/2026/prompt2pwn/408A4363-web.jpg" alt="The live Critical Thinking podcast recording at Prompt2Pwn."></a></p>
+<p><em>The Critical Thinking crew recording live at Prompt2Pwn.</em></p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I&rsquo;m looking forward to the year ahead, the new things we will learn, and the joy that comes with hacking, exploring, and sharing new discoveries.</p>
+<p>The talk ended with a reminder to myself as much as anyone else:</p>
+<blockquote>
+<p>You are now a manager. But don&rsquo;t forget to think like a hacker.</p></blockquote>
+<p>Ideate, delegate, automate, and verify the findings. Study how agents behave. Find the trust boundaries and test the assumptions. Creativity matters. Fundamentals matter. You are still the hacker.</p>
+<p>Happy Hacking,<br>
+Johann.</p>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="/blog/downloads/Becoming-an-AI-Hacker-and-breaking-the-frontier.pdf">Slides: Becoming an AI Hacker and Breaking the Frontier</a></li>
+<li><a href="https://p2p.nahamcon.com/">NahamCon Live at Prompt2Pwn: speakers and agenda</a></li>
+<li><a href="https://labs.zenity.io/prompt2pwn">Prompt2Pwn, Zenity Labs</a></li>
+<li><a href="/blog/posts/2020/machine-learning-attack-series-overview/">Machine Learning Attack Series</a></li>
+<li><a href="/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/">Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</a></li>
+<li><a href="/blog/posts/2026/visual-studio-copilot-remote-code-execution/">Visual Studio Copilot and SSMS Remote Code Execution (CVE-2026-103572)</a></li>
+<li><a href="/blog/posts/2026/breaking-claude-code-opus-5-and-automode/">Breaking Claude Code Opus 5 Auto Mode</a></li>
+<li><a href="/blog/posts/2026/hijacking-litellm-for-fun-and-profit/">LLM Heist: Hijacking LiteLLM for Traffic Interception, Key Theft, and Tool-Call Injection</a></li>
+<li><a href="https://www.criticalthinkingpodcast.io/ctbb-live-at-prompt2pwn/">Critical Thinking - Bug Bounty Podcast, episode 203: Live at Prompt2Pwn</a></li>
+</ul>
+
+  </section>
+  <footer>
+    
+    
+    
+    <footer></footer><hr/>
+    
+    <ul class="pager">
+      
+      <li class="next disabled"><a href="#">Newer <span aria-hidden="true">&rarr;</span></a></li>
+      
+      
+      <li class="author-contact">
+        <a href="mailto:security@wunderwuzzi.net">
+          <i class="fa fa-envelope-o" aria-hidden="true"></i>
+          &nbsp;Contact me
+        </a>
+     </li>
+
+      
+      
+      <li class="previous"><a href="http://localhost:1313/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/"><span aria-hidden="true">&larr;</span> Older</a></li>
+      
+    </ul>
+  </footer>
+</article>
+</main>
+  <footer class="container global-footer">
+    <div class="copyright-note pull-left">
+     
+     (c) WUNDERWUZZI 2018-2026
+     <div class="sns-links hidden-print">
+  
+  <a href="mailto:security@wunderwuzzi.net">
+    <i class="fa fa-envelope"></i>
+  </a>
+  
+  
+  <a href="https://twitter.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-twitter"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://github.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-github"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://youtube.com/@embracethered" target="_blank">
+    <i class="fa fa-youtube"></i>
+  </a>
+  
+  
+  
+  <a href="/blog/index.xml" target="_blank">
+    <i class="fa fa-rss"></i>
+  </a>
+  <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" title="Subscribe to newsletter" onclick="return false;">
+    <i class="fa fa-bell"></i>
+  </a>
+</div>
+ 
+     <div style="font-size:small;font-style: italic;color:crimson">
+    Disclaimer: Penetration testing requires authorization from proper stakeholders. Information on this blog is provided for research and educational purposes to advance understanding of attacks and countermeasures to help secure the Internet. | <a href="http://localhost:1313/blog/privacy.txt">Privacy</a>
+    </div>
+    </div>
+</footer>
+  <script src="http://localhost:1313/blog/js/highlight.pack.js"></script>
+  <script>
+    hljs.initHighlightingOnLoad();
+  </script>
+  
+  
+
+
+
+<script type="text/javascript">
+  var _paq = window._paq || [];
+  _paq.push(["disableCookies"]);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//wuzzi.net/anamato/inc/";
+    _paq.push(['setTrackerUrl', u+'rts.php']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'rts.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+
+
+<script async data-uid="15376e9e24" src="https://embracethered.kit.com/15376e9e24/index.js"></script>
+
+</body>
+</html>
+

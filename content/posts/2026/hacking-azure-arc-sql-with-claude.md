@@ -99,11 +99,21 @@ I hadn't seen a stored SQL injection in a long time...
 
 So, I specifically asked Claude to investigate the SQL execution paths for SQL injection issues, and it found vulnerable code in `WindowsAvailabilityGroupDetailsProvider`.
 
-Specifically, the replica-name field in `CreateAG` (Create Availability Group) accepted a SQL injection payload. During creation of the AG, SMO (SQL Server Management Objects) handles the escaping correctly, allowing the name to be stored as data.
+Specifically, the `ServerInstance` field in a replica entry of the `CreateAG` (Create Availability Group) request accepted the crafted name. During creation of the AG, SMO (SQL Server Management Objects) handles the escaping correctly, allowing the name, including its literal single quote, to be stored as data in `sys.availability_replicas.replica_server_name`.
 
 [![A stored replica name reaching an unsafe SQL modification statement.](/blog/images/2026/azure-arc/azure-arc-sql-injection-slide.png)](/blog/images/2026/azure-arc/azure-arc-sql-injection-slide.png)
 
-However, later, the modification API reads that name back and **inserts it into a SQL statement without the required escaping, leading to a second-order (stored) SQL injection.**
+On a subsequent `CreateAG` call, the handler enters its modification branch, reads the replica name back from SQL Server metadata, and **inserts it into a new SQL statement without escaping it again.** This is the second-order (stored) SQL injection.
+
+The vulnerable statement has this shape, with the stored name inside a single-quoted string:
+
+```
+ALTER AVAILABILITY GROUP [<distributed_ag>]
+MODIFY AVAILABILITY GROUP ON '<replica_name_from_metadata>'
+WITH (AVAILABILITY_MODE = <mode>);
+```
+
+The injection happens at `<replica_name_from_metadata>`. A literal single quote in the stored value closes the surrounding SQL string, allowing the rest of the name to be interpreted as SQL.
 
 **Follow the untrusted data.**
 
@@ -115,13 +125,29 @@ Earlier this year I ran into a lot less resistance when asking it to help with e
 
 [![The SQL injection demo in the full browser window, showing the SQL input, controls, and result.](/blog/images/2026/azure-arc/azure-arc-web-app-sql-demo.png)](/blog/images/2026/azure-arc/azure-arc-web-app-sql-demo.png)
 
-Here is an example of the actual payload that worked:
+The demo's text box accepts the SQL body to execute after the injection fires. For example:
 
 ```
 DECLARE @m VARCHAR(99)='login='+SUSER_NAME();RAISERROR(@m,16,1);
 ```
 
-The browser demo returned results from injected SQL.
+The PoC wraps this SQL body into a crafted replica name value. 
+
+To see the payload that Claude created, the following shows the full the replica-name as one string (I added the line breaks for readability):
+
+```
+sqli_local_ag' WITH (AVAILABILITY_MODE = SYNCHRONOUS_COMMIT); 
+DECLARE @m VARCHAR(200) = 'SQLI_PROOF user=' + SUSER_NAME(); RAISERROR(@m, 16, 1); 
+ALTER AVAILABILITY GROUP [sqli_demo_dag] MODIFY AVAILABILITY GROUP ON 'sqli_local_ag
+```
+
+**Explanation:**
+
+The quote after the first `sqli_local_ag` closes the string in the vulnerable statement. The first `WITH (...)` completes that statement, then `DECLARE` and `RAISERROR` run as additional statements. 
+
+The trailing `ALTER AVAILABILITY GROUP ... ON 'sqli_local_ag` opens a new string literal. The extension code then appends the closing quote and the `WITH (...)` clause, completing the final statement.
+
+The demo webpage received the output as an error response and parsed out the value:
 
 ```
 NT AUTHORITY\SYSTEM
@@ -168,7 +194,7 @@ It's also worth highlighting that the latest models are even better at discoveri
 
 ## Conclusion
 
-This was an interesting chain to discover and research. Starting with an authentication bypass, abusing a permissive CORS policy, and exploiting a stored SQL injection. What stood out to me back then already, and does even more nowadays, was the speed. This was back in May. And within a few hours I had not just a working POC, but an entire demo exploitation page to show various example payloads and impact to submit and share with MSRC.
+This was an interesting chain to discover and research, starting with an authentication bypass, abusing a permissive CORS policy, and exploiting a stored SQL injection. What stood out to me back then already, and does even more nowadays, was the speed. This was back in May. And within a few hours I had not just a working POC, but an entire demo exploitation page to show various example payloads and impact to submit and share with MSRC.
 
 Chaining bugs is powerful and to me this research was a good reminder that the combination of a human and AI is a real productivity boost and helps find the best kind of bugs. And models are just getting better.
 
