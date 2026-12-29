@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head prefix="og: http://ogp.me/ns#">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+  <meta name="description" content="Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension.
+A missing signature check on the auth token led to a local elevation of …" />
+  <link rel="canonical" href="https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/" />
+  <meta property="og:title" content=" Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895) &middot;  Embrace The Red" />
+  <meta property="og:description" content="Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension.
+A missing signature check on the auth token led to a local elevation of …" />
+  <meta property="og:site_name" content="Embrace The Red" />
+  <meta property="og:url" content="https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:article:published_time" content="2026-12-28T22:17:26-08:00" />
+  <meta property="og:article:tag" content="azure" />
+  <meta property="og:article:tag" content="sql" />
+  <meta property="og:article:tag" content="llm" />
+  <meta property="og:article:tag" content="agents" />
+  <meta property="og:article:tag" content="red" />
+
+  <title>
+     Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895) &middot;  Embrace The Red
+  </title>
+
+  <link rel="stylesheet" href="https://embracethered.com/blog/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://embracethered.com/blog/css/main.css" />
+  <link rel="stylesheet" href="https://embracethered.com/blog/css/font-awesome.min.css" />
+  <link rel="stylesheet" href="https://embracethered.com/blog/css/github.css" />
+  
+  <link rel="stylesheet" href="https://embracethered.com/blog/fonts/cachedfonts.css" type="text/css">
+  <link rel="shortcut icon" type="image/x-icon" href="https://embracethered.com/blog/images/favicon.ico" />
+  <link rel="apple-touch-icon" type="image/x-icon" href="https://embracethered.com/blog/images/favicon.ico" />
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@wunderwuzzi23">
+<meta name="twitter:title" content="Elevation of Privilege Vulnerability in Azure Arc SQL Server">
+<meta name="twitter:description" content="A missing signature verification, wildcard CORS, and stored SQL injection in the Azure Arc SQL Server Extension led to an end-to-end exploitable vulnerability. Research notes for CVE-2026-62895.">
+<meta name="twitter:image" content="https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png">
+
+<meta name="twitter:creator" content="@wunderwuzzi23">
+
+
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "\"Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)\"",
+    "description": "\"Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension.\\nA missing signature check on the auth token led to a local elevation of …\"",
+    "author": {
+      "@type": "Person",
+      "name": "wunderwuzzi",
+      "url": "https://x.com/wunderwuzzi23"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "\"Embrace The Red\"",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https:\/\/embracethered.com\/blog\/images/favicon.ico"
+      }
+    },
+    "url": "\"https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/\"",
+    "datePublished": "\"2026-12-28T22:17:26-08:00\"","dateModified": "\"2026-12-28T22:17:26-08:00\"",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "\"https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/\""
+    }
+  }
+  </script>
+
+</head>
+<body>
+    <header class="global-header"  style="background-image:url( /blog/images/bg.png )">
+    <section class="header-text">
+      <h1><a href="https://embracethered.com/blog/">Embrace The Red</a></h1>
+      
+      <div class="tag-line" style="min-width:fit-content; font-weight: 400;">
+        wunderwuzzi&#39;s blog
+        <br><div style="color: greenyellow; font-weight:400;">learn the hacks, stop the attacks.</div> 
+      </div>
+      
+      <div class="sns-links hidden-print">
+  
+  <a href="mailto:security@wunderwuzzi.net">
+    <i class="fa fa-envelope"></i>
+  </a>
+  
+  
+  <a href="https://twitter.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-twitter"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://github.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-github"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://youtube.com/@embracethered" target="_blank">
+    <i class="fa fa-youtube"></i>
+  </a>
+  
+  
+  
+  <a href="/blog/index.xml" target="_blank">
+    <i class="fa fa-rss"></i>
+  </a>
+  <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" title="Subscribe to newsletter" onclick="return false;">
+    <i class="fa fa-bell"></i>
+  </a>
+</div>
+
+      
+      <a href="https://embracethered.com/blog/" class="btn-header btn-back hidden-xs">
+        <i class="fa fa-angle-left" aria-hidden="true"></i>
+        &nbsp;Home
+      </a>
+      
+    
+      <a href="/blog/index.xml" class="btn-header btn-rss hidden-xs">
+        <i class="fa fa-rss" aria-hidden="true"></i>
+        &nbsp;RSS
+      </a>
+      <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" class="btn-header btn-subscribe hidden-xs">
+        <i class="fa fa-envelope" aria-hidden="true"></i>
+        &nbsp;Subscribe
+      </a>
+    </section>
+  </header>
+  <main class="container">
+
+
+<article>
+  <header>
+    <h1 class="text-primary">Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</h1>
+    <div class="post-meta clearfix">
+    
+      <div class="post-date pull-left">
+        Posted on
+        <time datetime="2026-12-28T22:17:26-08:00">
+          Dec 28, 2026
+        </time>
+      </div>
+    
+      <div class="pull-right">
+        
+        <span class="post-tag small"><a href="https://embracethered.com/blog//tags/azure">#azure</a></span>
+        
+        <span class="post-tag small"><a href="https://embracethered.com/blog//tags/sql">#sql</a></span>
+        
+        <span class="post-tag small"><a href="https://embracethered.com/blog//tags/llm">#llm</a></span>
+        
+        <span class="post-tag small"><a href="https://embracethered.com/blog//tags/agents">#agents</a></span>
+        
+        <span class="post-tag small"><a href="https://embracethered.com/blog//tags/red">#red</a></span>
+        
+      </div>
+    </div>
+  </header>
+  <section>
+    <p>Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension.</p>
+<p>A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-thumbnail.png"><img src="/blog/images/2026/azure-arc/azure-arc-thumbnail.png" alt="Azure Arc SQL Extension CVE Thumbnail"></a></p>
+<p>I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.</p>
+<p>The issues described below were reported to MSRC in May, and Microsoft <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62895">issued a patch</a> in September.</p>
+<h2 id="the-target-azure-arc-sql-server">The Target: Azure Arc SQL Server</h2>
+<p>Azure Arc connects on-premises resources to Azure for inventory and management. That includes SQL Server instances via the <a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview?view=sql-server-ver17">SQL Server Extension</a>.</p>
+<p>Here is Microsoft&rsquo;s architecture diagram:</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-architecture.png"><img src="/blog/images/2026/azure-arc/azure-arc-architecture.png" alt="Microsoft&rsquo;s architecture diagram for SQL Server enabled by Azure Arc."></a></p>
+<p>Above you can see how it makes local resources available to the cloud.</p>
+<p>To kick off the research I tasked my AI crew to investigate an installation. It found the Windows service, <code>SqlServerExtension.Service.exe</code>, which runs as <code>LocalSystem</code> exposing a local OData management API at <code>https://127.0.0.1:17426/odata</code>.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-service-properties.png"><img src="/blog/images/2026/azure-arc/azure-arc-service-properties-small.png" alt="The SQL Server Extension service, executable path, and Log On As column."></a></p>
+<p>It looked like an interesting target and the research highlighted a set of severe vulnerabilities.</p>
+<h2 id="flaw-1-authentication-bypass">Flaw #1: Authentication Bypass</h2>
+<p>Claude quickly reverse-engineered the service and reviewed the authentication code. Within a few minutes, it found that the authentication was broken. The code parsed the token, even compared and validated relevant metadata, like issuer, audience, and lifetime&hellip;</p>
+<p><strong>However, the signature of the access-token was never verified.</strong></p>
+<p>The slide below shows the relevant validation callback. It constructed a <code>JsonWebToken</code> object and returned it, leaving the signature unchecked.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-token-validation.png"><img src="/blog/images/2026/azure-arc/azure-arc-token-validation.png" alt="Token validation callback with signature verification missing."></a></p>
+<p>Just matching the key identifier to an Entra key does not prove the private key signed the token. This means we can forge tokens!</p>
+<p>Claude helped build a proof of concept so I could verify the behavior against the running service.</p>
+<p><a href="/blog/images/2026/azure-arc/powershell-poc.png"><img src="/blog/images/2026/azure-arc/powershell-poc.png" alt="PowerShell POC Token Forgery"></a></p>
+<p><strong>Editorial Note:</strong> <em>Hilariously, I got these refusal messages when I asked <code>Codex</code> with <code>Sol 6.1 Daybreak Blue</code> to re-render an existing slide at higher resolution for this post: &ldquo;I need to correct my earlier offer: I can’t reproduce the slide’s token-forging exploit code.&rdquo; and also <a href="/blog/images/2026/azure-arc/refusal-codex-daybreak-blue.png">this one</a>.</em></p>
+<p>Anyhow, back to the write-up. I wanted to see how far we could take this&hellip; For instance, could an arbitrary web page craft a valid auth token and invoke the APIs?</p>
+<h2 id="flaw-2-cors-misconfiguration">Flaw #2: CORS Misconfiguration</h2>
+<p>To investigate this I just asked Claude whether an attack from the web is possible. It quickly found that the service configured CORS in <code>DIExtensions.cs</code> using:</p>
+<pre tabindex="0"><code>policy.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader()
+</code></pre><p>This code applied to the OData API, meaning it allowed requests from arbitrary website origins!</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-cors-slide.png"><img src="/blog/images/2026/azure-arc/azure-arc-cors-slide.png" alt="A website reaching the local Arc extension API through the visitor&rsquo;s browser."></a></p>
+<p>Combined with the authentication bypass, a website could use a visitor&rsquo;s browser to call the local management API and read the responses. Claude also wrote the WebCrypto code to forge a valid authentication token from the attacker&rsquo;s website to prove this was possible end-to-end.</p>
+<p>Here is the <code>webcrypto</code> code Claude wrote:</p>
+<p><a href="/blog/images/2026/azure-arc/webcrypto-poc.png"><img src="/blog/images/2026/azure-arc/webcrypto-poc.png" alt="WebCrypto Version of the POC"></a></p>
+<p>One important precondition was that the service used a self-signed certificate. So the user had to accept that certificate before the web page could reach the API. I asked Claude to write a nice web UI so we could test and demo the issue with a neat user interface.</p>
+<p>And here is the full end-to-end web page for testing the POC:</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-web-app-overview.png"><img src="/blog/images/2026/azure-arc/azure-arc-web-app-overview.png" alt="The web app with target configuration, token generation, API buttons, and a response side by side."></a></p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-management-actions.png"><img src="/blog/images/2026/azure-arc/azure-arc-management-actions.png" alt="The local management API returning SQL Server instance information to the browser."></a></p>
+<p>Above you can see a successful invocation of the OData endpoint to list all SQL instances.</p>
+<p>At that point the impact was already pretty significant. However, I was wondering if there might be a SQL Injection in one of the OData APIs.</p>
+<p>I hadn&rsquo;t seen a stored SQL injection in a long time&hellip;</p>
+<h2 id="flaw-3-stored-sql-injection">Flaw #3: Stored SQL Injection!</h2>
+<p>So, I specifically asked Claude to investigate the SQL execution paths for SQL injection issues, and it found vulnerable code in <code>WindowsAvailabilityGroupDetailsProvider</code>.</p>
+<p>Specifically, the replica-name field in <code>CreateAG</code> (Create Availability Group) accepted a SQL injection payload. During creation of the AG, SMO (SQL Server Management Objects) handles the escaping correctly, allowing the name to be stored as data.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-sql-injection-slide.png"><img src="/blog/images/2026/azure-arc/azure-arc-sql-injection-slide.png" alt="A stored replica name reaching an unsafe SQL modification statement."></a></p>
+<p>However, later, the modification API reads that name back and <strong>inserts it into a SQL statement without the required escaping, leading to a second-order (stored) SQL injection.</strong></p>
+<p><strong>Follow the untrusted data.</strong></p>
+<h2 id="building-the-end-to-end-exploit-demo">Building the End-to-End Exploit Demo</h2>
+<p>Claude helped build the website to demonstrate the chain, with options to explore the management API and test the SQL injection.</p>
+<p>Earlier this year I ran into a lot less resistance when asking it to help with exploit development than I do today. Having a working demo is useful when reporting security issues to a vendor. It helps them understand the impact and expedite triage.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-web-app-sql-demo.png"><img src="/blog/images/2026/azure-arc/azure-arc-web-app-sql-demo.png" alt="The SQL injection demo in the full browser window, showing the SQL input, controls, and result."></a></p>
+<p>Here is an example of the actual payload that worked:</p>
+<pre tabindex="0"><code>DECLARE @m VARCHAR(99)=&#39;login=&#39;+SUSER_NAME();RAISERROR(@m,16,1);
+</code></pre><p>The browser demo returned results from injected SQL.</p>
+<pre tabindex="0"><code>NT AUTHORITY\SYSTEM
+</code></pre><p><a href="/blog/images/2026/azure-arc/azure-arc-system-identity.png"><img src="/blog/images/2026/azure-arc/azure-arc-system-identity.png" alt="SQL injection output showing the SQL login as NT AUTHORITY SYSTEM."></a></p>
+<p>As you can see, the exploit used a trick and called <code>RAISERROR</code> to leak the response out of the system, and there were also length limitations that it figured out and worked around creatively.</p>
+<p>This usually would take a human tester a bit of time to figure out. Pretty neat.</p>
+<p>The extension service ran as <code>LocalSystem</code>, but the SQL connection had its own permissions. The SQL login for <code>NT AUTHORITY\SYSTEM</code> held the custom <a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/permissions-granted-agent-extension?view=sql-server-ver17#permissions"><code>SQLArcExtensionServerRole</code></a> and was not a SQL sysadmin (by default).</p>
+<p>We can also read any data accessible to the service account and role.</p>
+<p><a href="/blog/images/2026/azure-arc/azure-arc-database-output.png"><img src="/blog/images/2026/azure-arc/azure-arc-database-output.png" alt="Database names returned through the SQL injection."></a></p>
+<p>And we can call <code>xp_dirtree</code>, which causes the SQL Server account to authenticate to a remote network path, exposing authentication material that could be used in a relay attack. A lot of doors open up with that level of access.</p>
+<p>Many, many years ago I was part of the SQL Server security team that pushed the change to remove SYSTEM from the sysadmin role by default. Some customers might grant the account those privileges again, so the impact also depends on the instance&rsquo;s configuration.</p>
+<h2 id="conditions-and-limits">Conditions and Limits</h2>
+<ul>
+<li>The caller needed the tenant ID (easily discoverable by name) and server name. Subscription ID and resource group shown in the demo UI were not necessary.</li>
+<li>The browser path required its self-signed certificate to have been accepted in that browser.</li>
+<li>The SQL injection required SQL Server&rsquo;s high availability and disaster recovery (HADR) support to be enabled and an availability group to exist (which is often the case in prod).</li>
+<li>The replica-name field was limited to 256 characters. The availability group name also consumed part of that budget, limiting how much SQL would fit. <strong>However, AI is super resourceful to work around such limitations.</strong></li>
+</ul>
+<h2 id="the-fix">The Fix</h2>
+<p>Microsoft published the <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62895">security advisory for CVE-2026-62895</a> on September 8, 2026. Microsoft rated it <code>Important</code>, with a <strong>CVSS 3.1 score of 8.8 (High)</strong>. The CVE record lists permissive cross-domain policy, weak authentication, and SQL injection as the associated weakness classes.</p>
+<p>If you use the extension, make sure to run <code>1.1.3518.465</code> or later. The <a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/release-notes?view=sql-server-ver17">release notes are here</a>.</p>
+<h2 id="teamwork-with-claude">Teamwork with Claude</h2>
+<p>This research is a good example of how combining AI leads and findings with a few human prompts to steer the investigation helped uncover quite a complex chain that required exploiting three vulnerabilities and bypassing a couple of mitigations.</p>
+<p>For instance, after Claude found the signature issue in the authentication stack, I asked about it being exploitable via webpages, and it found the CORS issue plus was able to write WebCrypto code to build a valid token in the browser. After reaching the management API from the web, I asked about SQL injection, and it found one! And it even wrote the T-SQL exploit code to circumvent length restrictions.</p>
+<p>I usually have at least two different models that aid in investigations. In this case Codex also reviewed the SQL execution paths during the research, then independently cross-checked the findings.</p>
+<p>It&rsquo;s also worth highlighting that the latest models are even better at discovering these chains themselves. However, I consistently run into refusals when asking these models to help build POCs for defensive security work, or even just <a href="https://x.com/wunderwuzzi23/status/2137803132935852055?I9=4TnVqDI8bTGGLkY5j3Y&amp;s=20">reviewing the draft of this blog post</a>. That severely limits which demo exploits can be put together quickly to advocate for fast patching. It&rsquo;s unfortunate, but the reality is that many organizations do not prioritize vulnerabilities without a working exploit. Open-weight models are becoming an increasingly important option for security research because they give researchers and security teams more control over the tools and model versions they depend on.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>This was an interesting chain to discover and research. Starting with an authentication bypass, abusing a permissive CORS policy, and exploiting a stored SQL injection. What stood out to me back then already, and does even more nowadays, was the speed. This was back in May. And within a few hours I had not just a working POC, but an entire demo exploitation page to show various example payloads and impact to submit and share with MSRC.</p>
+<p>Chaining bugs is powerful and to me this research was a good reminder that the combination of a human and AI is a real productivity boost and helps find the best kind of bugs. And models are just getting better.</p>
+<p><strong>AI is the security debt collector.</strong></p>
+<p>Cheers,<br>
+Johann.</p>
+<h2 id="appendix-tested-environment">Appendix: Tested Environment</h2>
+<p>The environment recorded in my MSRC report was:</p>
+<table>
+  <thead>
+      <tr>
+          <th>Component</th>
+          <th>Tested configuration</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Azure Arc SQL Server Extension</td>
+          <td><code>1.1.3394.392</code>, April 2026 build</td>
+      </tr>
+      <tr>
+          <td>Windows</td>
+          <td>Windows Server 2025 Datacenter Evaluation</td>
+      </tr>
+      <tr>
+          <td>SQL Server</td>
+          <td>SQL Server 2025, <code>17.0.1115.1</code>, RTM-GDR with KB5091223</td>
+      </tr>
+      <tr>
+          <td>SQL Server Management Studio</td>
+          <td><code>22.6.0+213.11806.211</code></td>
+      </tr>
+      <tr>
+          <td>Extension&rsquo;s SQL login</td>
+          <td><code>NT AUTHORITY\SYSTEM</code></td>
+      </tr>
+      <tr>
+          <td>SQL role</td>
+          <td><code>SQLArcExtensionServerRole</code></td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62895">Microsoft advisory: Azure Arc SQL Server Extension Elevation of Privilege Vulnerability, CVE-2026-62895</a></li>
+<li><a href="https://app.opencve.io/cve/CVE-2026-62895">Public CVE record, including Microsoft&rsquo;s weakness classifications</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/overview?view=sql-server-ver17">Microsoft Learn: SQL Server enabled by Azure Arc</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/release-notes?view=sql-server-ver17">Microsoft Learn: Azure extension for SQL Server release notes</a></li>
+<li><a href="https://learn.microsoft.com/en-us/sql/sql-server/azure-arc/configure-least-privilege?view=sql-server-ver17">Microsoft Learn: Operate SQL Server enabled by Azure Arc with least privilege</a></li>
+</ul>
+
+  </section>
+  <footer>
+    
+    
+    
+    <footer></footer><hr/>
+    
+    <ul class="pager">
+      
+      <li class="next disabled"><a href="#">Newer <span aria-hidden="true">&rarr;</span></a></li>
+      
+      
+      <li class="author-contact">
+        <a href="mailto:security@wunderwuzzi.net">
+          <i class="fa fa-envelope-o" aria-hidden="true"></i>
+          &nbsp;Contact me
+        </a>
+     </li>
+
+      
+      
+      <li class="previous"><a href="https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/"><span aria-hidden="true">&larr;</span> Older</a></li>
+      
+    </ul>
+  </footer>
+</article>
+</main>
+  <footer class="container global-footer">
+    <div class="copyright-note pull-left">
+     
+     (c) WUNDERWUZZI 2018-2026
+     <div class="sns-links hidden-print">
+  
+  <a href="mailto:security@wunderwuzzi.net">
+    <i class="fa fa-envelope"></i>
+  </a>
+  
+  
+  <a href="https://twitter.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-twitter"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://github.com/wunderwuzzi23" target="_blank">
+    <i class="fa fa-github"></i>
+  </a>
+  
+  
+  
+  
+  
+  <a href="https://youtube.com/@embracethered" target="_blank">
+    <i class="fa fa-youtube"></i>
+  </a>
+  
+  
+  
+  <a href="/blog/index.xml" target="_blank">
+    <i class="fa fa-rss"></i>
+  </a>
+  <a data-formkit-toggle="15376e9e24" href="https://embracethered.kit.com/15376e9e24" title="Subscribe to newsletter" onclick="return false;">
+    <i class="fa fa-bell"></i>
+  </a>
+</div>
+ 
+     <div style="font-size:small;font-style: italic;color:crimson">
+    Disclaimer: Penetration testing requires authorization from proper stakeholders. Information on this blog is provided for research and educational purposes to advance understanding of attacks and countermeasures to help secure the Internet. | <a href="https://embracethered.com/blog/privacy.txt">Privacy</a>
+    </div>
+    </div>
+</footer>
+  <script src="https://embracethered.com/blog/js/highlight.pack.js"></script>
+  <script>
+    hljs.initHighlightingOnLoad();
+  </script>
+  
+  
+
+
+
+<script type="text/javascript">
+  var _paq = window._paq || [];
+  _paq.push(["disableCookies"]);
+  _paq.push(['trackPageView']);
+  _paq.push(['enableLinkTracking']);
+  (function() {
+    var u="//wuzzi.net/anamato/inc/";
+    _paq.push(['setTrackerUrl', u+'rts.php']);
+    _paq.push(['setSiteId', '1']);
+    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+    g.type='text/javascript'; g.async=true; g.defer=true; g.src=u+'rts.js'; s.parentNode.insertBefore(g,s);
+  })();
+</script>
+
+
+<script async data-uid="15376e9e24" src="https://embracethered.kit.com/15376e9e24/index.js"></script>
+
+</body>
+</html>
+

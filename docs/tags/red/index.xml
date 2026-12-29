@@ -7,8 +7,15 @@
     <generator>Hugo</generator>
     <language>en-us</language>
     <copyright>(c) WUNDERWUZZI 2018-2026</copyright>
-    <lastBuildDate>Tue, 13 Oct 2026 15:00:40 -0700</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 22:17:26 -0800</lastBuildDate>
     <atom:link href="https://embracethered.com/blog/tags/red/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</title>
+      <link>https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/</link>
+      <pubDate>Mon, 28 Dec 2026 22:17:26 -0800</pubDate>
+      <guid>https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/</guid>
+      <description>&lt;p&gt;Earlier this year I used Claude Code to investigate the Azure Arc SQL Server Extension.&lt;/p&gt;&#xA;&lt;p&gt;A missing signature check on the auth token led to a local elevation of privilege. A permissive CORS policy made the flaw reachable from the browser. Combined with a stored SQL injection, a website the user visits could run arbitrary T-SQL as the service account.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png&#34;&gt;&lt;img src=&#34;https://embracethered.com/blog/images/2026/azure-arc/azure-arc-thumbnail.png&#34; alt=&#34;Azure Arc SQL Extension CVE Thumbnail&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;I talked about this in my NahamCon and Prompt2Pwn keynote in November as an example of how I use AI to find issues. But I realized I had never written it up on the blog. So, here we go. I have been on the road for the last five weeks, and a post about Prompt2Pwn will follow in a day or two.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Visual Studio Copilot and SSMS Remote Code Execution (CVE-2026-103572)</title>
       <link>https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/</link>

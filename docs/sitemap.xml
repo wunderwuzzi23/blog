@@ -2,23 +2,32 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://embracethered.com/blog/tags/agents/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
-  </url><url>
     <loc>https://embracethered.com/blog/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
-  </url><url>
-    <loc>https://embracethered.com/blog/tags/llm/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
+    <lastmod>2027-01-01T21:17:26-08:00</lastmod>
   </url><url>
     <loc>https://embracethered.com/blog/posts/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
+    <lastmod>2027-01-01T21:17:26-08:00</lastmod>
+  </url><url>
+    <loc>https://embracethered.com/blog/tags/agents/</loc>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
+  </url><url>
+    <loc>https://embracethered.com/blog/tags/azure/</loc>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
+  </url><url>
+    <loc>https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/</loc>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
+  </url><url>
+    <loc>https://embracethered.com/blog/tags/llm/</loc>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
   </url><url>
     <loc>https://embracethered.com/blog/tags/red/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
+  </url><url>
+    <loc>https://embracethered.com/blog/tags/sql/</loc>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
   </url><url>
     <loc>https://embracethered.com/blog/tags/</loc>
-    <lastmod>2026-10-13T15:00:40-07:00</lastmod>
+    <lastmod>2026-12-28T22:17:26-08:00</lastmod>
   </url><url>
     <loc>https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/</loc>
     <lastmod>2026-10-13T15:00:40-07:00</lastmod>
