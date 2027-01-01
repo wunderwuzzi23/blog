@@ -19,8 +19,6 @@ In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I 
 
 [NahamCon Live at Prompt2Pwn](https://p2p.nahamcon.com/) was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions.
 
-After a few weeks of conferences across the US and Asia, I'm now in Taiwan, where I also started 2026.
-
 You can grab the [slides here](/blog/downloads/Becoming-an-AI-Hacker-and-breaking-the-frontier.pdf).
 
 ## Becoming an AI Hacker
