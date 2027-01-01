@@ -7,8 +7,15 @@
     <generator>Hugo</generator>
     <language>en-us</language>
     <copyright>(c) WUNDERWUZZI 2018-2026</copyright>
-    <lastBuildDate>Mon, 28 Dec 2026 22:17:26 -0800</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 18:22:22 -0800</lastBuildDate>
     <atom:link href="https://embracethered.com/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Becoming an AI Hacker and Breaking the Frontier</title>
+      <link>https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/</link>
+      <pubDate>Thu, 31 Dec 2026 18:22:22 -0800</pubDate>
+      <guid>https://embracethered.com/blog/posts/2026/becoming-an-ai-hacker-and-breaking-the-frontier/</guid>
+      <description>&lt;p&gt;In November, I gave a keynote at Prompt2Pwn about how I got into hacking, how I use AI for security research, and what I learned from breaking agents powered by frontier models.&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://embracethered.com/blog/images/2026/prompt2pwn/prompt2pwn-thumbnail-large.png&#34;&gt;&lt;img src=&#34;https://embracethered.com/blog/images/2026/prompt2pwn/prompt2pwn-thumbnail.png&#34; alt=&#34;Prompt2Pwn: Becoming an AI Hacker and Breaking the Frontier, with the Embrace The Red logo.&#34;&gt;&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;&lt;a href=&#34;https://p2p.nahamcon.com/&#34;&gt;NahamCon Live at Prompt2Pwn&lt;/a&gt; was the conference track at Prompt2Pwn in Oakland on November 20 and 21, 2026, alongside the live hacking and agent competitions.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Elevation of Privilege Vulnerability in Azure Arc SQL Server (CVE-2026-62895)</title>
       <link>https://embracethered.com/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/</link>
