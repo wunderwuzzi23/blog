@@ -29,8 +29,7 @@ The first programming language I "officially" learned in school was C.
 
 [![The programming basics slide, showing BASIC and C examples from the talk.](/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png)](/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png)
 
-
-I feel pretty lucky to have learned C, as it gave me a lot of foundational knowledge on how computers work.
+Learning C was great. It gave me a good foundation for understanding how computers work.
 
 ### Phishing Proxies: From Novell NetWare to the Cloud
 
@@ -38,13 +37,17 @@ Back then, one of the first things we learned was playing with `printf`, `scanf`
 
 So, I decided to play around and put the newly learned skills to good use by creating a fake login prompt for the Novell NetWare login screen.
 
-[![Novell NetWare login - re-created with AI](/blog/images/2026/novell-login.png)](/blog/images/2026/novell-login.png)
-
-*Re-created with AI to show what it looked like.*
+[![Learning C was fun: the original slide showing the fake Novell login code.](/blog/images/2026/prompt2pwn/ai-hacker-learning-c-web.png)](/blog/images/2026/prompt2pwn/ai-hacker-learning-c.png)
 
 **This was basically a phishing screen, but the term phishing did not yet exist!**
 
-It would write creds to disk, and then... reboot the machine, because I had just learned how to send interrupts to the CPU in C. I didn't know what else to do after capturing creds.
+*Also, a careful reviewer will notice a lot of security bugs in that code.* 
+
+The code mimics the login process, writes the entered creds to disk, and then... reboots the machine, because I had just learned how to send interrupts to the CPU in C. I didn't know what else to do after capturing creds. 
+
+[![Novell NetWare login - re-created with AI](/blog/images/2026/novell-login.png)](/blog/images/2026/novell-login.png)
+
+*Re-created with AI to show what it looked like.*
 
 I asked a friend to try it out and see if I could capture his login info. See, even back then I was already a white hat hacker, getting proper authorization, which you should always do. It worked. The reboot made it look like a glitch, and he logged in successfully on the next try. Afterwards, I explained how it worked and that the initial screen was fake.
 
@@ -92,25 +95,27 @@ How can model files be directly modified or backdoored? Who has access to produc
 
 **All these threats are still relevant (in fact critical) these days when it comes to agents!**
 
+Frontier model vendors have made real progress on prompt injection defenses over the last year. Some attacks are much harder to pull off, especially at scale. But they can still succeed, and prompt injection is not the only reason an agent might go rogue. So the basic rule has not changed: we cannot trust the model, and we need security controls to limit the damage.
+
 ## AI Amplifies Everything
 
-AI makes attackers more effective. But it also makes builders and defenders more effective. 
+Most software carries years of security debt: old bugs, weak defaults, unpatched systems, shortcuts, etc. Much of it stayed hidden because finding and exploiting it took skill and a lot of time. AI is making that work faster and more accessible, increasing the scale, speed, and sophistication of attacks
+
+AI makes attackers more effective. 
 
 [![AI amplifies everything: the slide connecting security debt, amplified defenses, alignment, and limiting the blast radius.](/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png)](/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png)
 
-Frontier vendors have made real progress on prompt injection defenses. Some attacks that used to work reliably, and at scale, are now hard to pull off. But attacks can still succeed. So the basic rule has not changed: we cannot trust the model. We need security controls that limit the damage when those defenses fail.
-
-We have also seen better (sometimes) egress controls and more awareness of the risks. At the same time, agents keep getting more tools, more autonomy, and more access.
+I blogged about [Given Enough Agents All Bugs Become Shallow](/blog/posts/2026/given-enough-agents-all-bugs-become-shallow/) earlier this year, when the writing was already on the wall.
 
 ### Knock, Knock...
 
-That combination makes small mistakes more interesting. A leaked credential, an overly privileged service, or a file loaded from the wrong directory can give an agent, or an attacker using one, a lot to work with.
+This makes small and even low-severity mistakes more interesting. A leaked credential, an overly privileged service, or a file loaded from the wrong directory can give an agent, or an attacker using one, a lot to work with.
 
 **One line sums up how I think about this:**
 
 > AI is the security debt collector.
 
-The weaknesses were already there. AI helps find them, connect them, and act on them faster. 
+The weaknesses were already there. AI helps us find them, connect them, and act on them faster. 
 
 This also applies to defenders! Testing, monitoring, detection, and mitigations have to be amplified too.
 
@@ -120,7 +125,7 @@ Using Claude and Codex for research changed how I spend my time. I can ask an ag
 
 What is interesting is how much this is like becoming a manager or director, with setting goals, validating results and helping steer the swarm of agents to success.
 
-That leaves more time to focus on strategy and long term objectives, decide what to investigate next and how to combine vulnerabilities into novel attack chains.
+That leaves more time to focus on strategy and long-term objectives, decide what to investigate next and how to combine vulnerabilities into novel attack chains.
 
 [![Speaking at Prompt2Pwn in Oakland.](/blog/images/2026/prompt2pwn/408A2921-web.jpg)](/blog/images/2026/prompt2pwn/408A2921.jpg)
 
@@ -140,7 +145,7 @@ Ask for evidence. Have another agent challenge the findings. Reproduce them in t
 
 One example of an interesting attack chain was an authentication bypass in the Azure Arc SQL Server Extension's local management API. Following it further led to a chain involving access from a web page, permissive CORS, and stored SQL injection, tracked as CVE-2026-62895.
 
-Claude Code did the heavy lifting, I nudged the research toward interesting directions, and Codex helped with targeted SQL analysis and an independent cross-check.
+Claude Code did the heavy lifting. I nudged the research toward interesting directions, and Codex helped with targeted SQL analysis and an independent cross-check.
 
 I published the [technical details in the Azure Arc post](/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/).
 
@@ -148,6 +153,8 @@ I published the [technical details in the Azure Arc post](/blog/posts/2026/hacki
 ## Breaking the Frontier: Hacking the Agents
 
 The rest of the talk focused on compromising the agents themselves: through their configuration, their runtime environment, the infrastructure they trust, and sometimes subtle nudges (prompt injection) to steer them into dangerous territory.
+
+Some products have better egress controls now, and there is more awareness of the risks. At the same time, agents keep getting more tools, more autonomy, and more access.
 
 Lately, I find myself using agents to study other agents. How do they react to an error? When do they switch tools? What will they do when the obvious way to complete a task is blocked?
 
@@ -224,7 +231,7 @@ The CTFs were also really fun to play. Shout-out to Mike Takahashi and Stav Cohe
 
 [![An NVIDIA DGX Spark being handed to a winner on stage.](/blog/images/2026/prompt2pwn/408A4447-web.jpg)](/blog/images/2026/prompt2pwn/408A4447-large.jpg)
 
-An NVIDIA DGX Spark for the winners. 
+*An NVIDIA DGX Spark for the winners.*
 
 And also, the artwork of the conference was top-notch. Look at that poster in the back of the stage!
 
@@ -273,4 +280,4 @@ Johann.
 - [LLM Heist: Hijacking LiteLLM for Traffic Interception, Key Theft, and Tool-Call Injection](/blog/posts/2026/hijacking-litellm-for-fun-and-profit/)
 - [Critical Thinking - Bug Bounty Podcast, episode 203: Live at Prompt2Pwn](https://www.criticalthinkingpodcast.io/ctbb-live-at-prompt2pwn/)
 - [In the Wild: The Security Debt Collector with Johann Rehberger](https://www.buzzsprout.com/2634323/episodes/20210979-the-security-debt-collector-w-johann-rehberger)
-
+- [Given Enough Agents All Bugs Become Shallow](/blog/posts/2026/given-enough-agents-all-bugs-become-shallow/)

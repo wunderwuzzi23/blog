@@ -165,14 +165,16 @@
 <p>I started the talk with a bit of history about how I got into computers. I taught myself BASIC on the Commodore 64 and Commodore Amiga, and played a lot of games on them (Yay! Zak McKracken and Monkey Island).</p>
 <p>The first programming language I &ldquo;officially&rdquo; learned in school was C.</p>
 <p><a href="/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-programming-basics.png" alt="The programming basics slide, showing BASIC and C examples from the talk."></a></p>
-<p>I feel pretty lucky to have learned C, as it gave me a lot of foundational knowledge on how computers work.</p>
+<p>Learning C was great. It gave me a good foundation for understanding how computers work.</p>
 <h3 id="phishing-proxies-from-novell-netware-to-the-cloud">Phishing Proxies: From Novell NetWare to the Cloud</h3>
 <p>Back then, one of the first things we learned was playing with <code>printf</code>, <code>scanf</code>, and <code>fopen</code>.</p>
 <p>So, I decided to play around and put the newly learned skills to good use by creating a fake login prompt for the Novell NetWare login screen.</p>
+<p><a href="/blog/images/2026/prompt2pwn/ai-hacker-learning-c.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-learning-c-web.png" alt="Learning C was fun: the original slide showing the fake Novell login code."></a></p>
+<p><strong>This was basically a phishing screen, but the term phishing did not yet exist!</strong></p>
+<p><em>Also, a careful reviewer will notice a lot of security bugs in that code.</em></p>
+<p>The code mimics the login process, writes the entered creds to disk, and then&hellip; reboots the machine, because I had just learned how to send interrupts to the CPU in C. I didn&rsquo;t know what else to do after capturing creds.</p>
 <p><a href="/blog/images/2026/novell-login.png"><img src="/blog/images/2026/novell-login.png" alt="Novell NetWare login - re-created with AI"></a></p>
 <p><em>Re-created with AI to show what it looked like.</em></p>
-<p><strong>This was basically a phishing screen, but the term phishing did not yet exist!</strong></p>
-<p>It would write creds to disk, and then&hellip; reboot the machine, because I had just learned how to send interrupts to the CPU in C. I didn&rsquo;t know what else to do after capturing creds.</p>
 <p>I asked a friend to try it out and see if I could capture his login info. See, even back then I was already a white hat hacker, getting proper authorization, which you should always do. It worked. The reboot made it look like a glitch, and he logged in successfully on the next try. Afterwards, I explained how it worked and that the initial screen was fake.</p>
 <p>I was already red teaming in the 90s, and didn&rsquo;t even know it.</p>
 <p>Years later, similar ideas showed up in my work with phishing proxies, stealing cookies and pivoting to the cloud. I have written about these kinds of tests and similar red teaming ideas extensively on this blog.</p>
@@ -196,22 +198,23 @@
 <p><em>Husky AI, 2020: Shadowbunny + purple dot = &ldquo;It is a husky!&rdquo;</em></p>
 <p>How can model files be directly modified or backdoored? Who has access to production? What gets logged and monitored?</p>
 <p><strong>All these threats are still relevant (in fact critical) these days when it comes to agents!</strong></p>
+<p>Frontier model vendors have made real progress on prompt injection defenses over the last year. Some attacks are much harder to pull off, especially at scale. But they can still succeed, and prompt injection is not the only reason an agent might go rogue. So the basic rule has not changed: we cannot trust the model, and we need security controls to limit the damage.</p>
 <h2 id="ai-amplifies-everything">AI Amplifies Everything</h2>
-<p>AI makes attackers more effective. But it also makes builders and defenders more effective.</p>
+<p>Most software carries years of security debt: old bugs, weak defaults, unpatched systems, shortcuts, etc. Much of it stayed hidden because finding and exploiting it took skill and a lot of time. AI is making that work faster and more accessible, increasing the scale, speed, and sophistication of attacks</p>
+<p>AI makes attackers more effective.</p>
 <p><a href="/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png"><img src="/blog/images/2026/prompt2pwn/ai-hacker-amplifies-everything.png" alt="AI amplifies everything: the slide connecting security debt, amplified defenses, alignment, and limiting the blast radius."></a></p>
-<p>Frontier vendors have made real progress on prompt injection defenses. Some attacks that used to work reliably, and at scale, are now hard to pull off. But attacks can still succeed. So the basic rule has not changed: we cannot trust the model. We need security controls that limit the damage when those defenses fail.</p>
-<p>We have also seen better (sometimes) egress controls and more awareness of the risks. At the same time, agents keep getting more tools, more autonomy, and more access.</p>
+<p>I blogged about <a href="/blog/posts/2026/given-enough-agents-all-bugs-become-shallow/">Given Enough Agents All Bugs Become Shallow</a> earlier this year, when the writing was already on the wall.</p>
 <h3 id="knock-knock">Knock, Knock&hellip;</h3>
-<p>That combination makes small mistakes more interesting. A leaked credential, an overly privileged service, or a file loaded from the wrong directory can give an agent, or an attacker using one, a lot to work with.</p>
+<p>This makes small and even low-severity mistakes more interesting. A leaked credential, an overly privileged service, or a file loaded from the wrong directory can give an agent, or an attacker using one, a lot to work with.</p>
 <p><strong>One line sums up how I think about this:</strong></p>
 <blockquote>
 <p>AI is the security debt collector.</p></blockquote>
-<p>The weaknesses were already there. AI helps find them, connect them, and act on them faster.</p>
+<p>The weaknesses were already there. AI helps us find them, connect them, and act on them faster.</p>
 <p>This also applies to defenders! Testing, monitoring, detection, and mitigations have to be amplified too.</p>
 <h3 id="congrats-hacker-you-are-now-a-manager">Congrats Hacker, You Are Now a Manager</h3>
 <p>Using Claude and Codex for research changed how I spend my time. I can ask an agent to map an attack surface, reverse engineer a binary, trace a code path, or build a proof of concept.</p>
 <p>What is interesting is how much this is like becoming a manager or director, with setting goals, validating results and helping steer the swarm of agents to success.</p>
-<p>That leaves more time to focus on strategy and long term objectives, decide what to investigate next and how to combine vulnerabilities into novel attack chains.</p>
+<p>That leaves more time to focus on strategy and long-term objectives, decide what to investigate next and how to combine vulnerabilities into novel attack chains.</p>
 <p><a href="/blog/images/2026/prompt2pwn/408A2921.jpg"><img src="/blog/images/2026/prompt2pwn/408A2921-web.jpg" alt="Speaking at Prompt2Pwn in Oakland."></a></p>
 <p>Early on, I experimented with a whole research crew of agents. There was a scout, a hunter, a dissector, a tracker, a skeptic, and quite a few more. I created and adjusted these roles as I went along, and I even ended up having AI modify the roles itself. Lots of experimenting&hellip; which is half the fun.</p>
 <p>These days, I use fewer roles. It seems the better the models become, the fewer specialized sub-agents I need. Too many agents at times lead to a lot of communication overhead and important context getting lost.</p>
@@ -221,10 +224,11 @@
 <p>Ask for evidence. Have another agent challenge the findings. Reproduce them in the lab, and check the assumptions yourself.</p>
 <h3 id="following-through-and-chaining-bugs-azure-arc-example">Following Through and Chaining Bugs: Azure Arc Example</h3>
 <p>One example of an interesting attack chain was an authentication bypass in the Azure Arc SQL Server Extension&rsquo;s local management API. Following it further led to a chain involving access from a web page, permissive CORS, and stored SQL injection, tracked as CVE-2026-62895.</p>
-<p>Claude Code did the heavy lifting, I nudged the research toward interesting directions, and Codex helped with targeted SQL analysis and an independent cross-check.</p>
+<p>Claude Code did the heavy lifting. I nudged the research toward interesting directions, and Codex helped with targeted SQL analysis and an independent cross-check.</p>
 <p>I published the <a href="/blog/posts/2026/hacking-azure-arc-sql-server-extension-with-claude/">technical details in the Azure Arc post</a>.</p>
 <h2 id="breaking-the-frontier-hacking-the-agents">Breaking the Frontier: Hacking the Agents</h2>
 <p>The rest of the talk focused on compromising the agents themselves: through their configuration, their runtime environment, the infrastructure they trust, and sometimes subtle nudges (prompt injection) to steer them into dangerous territory.</p>
+<p>Some products have better egress controls now, and there is more awareness of the risks. At the same time, agents keep getting more tools, more autonomy, and more access.</p>
 <p>Lately, I find myself using agents to study other agents. How do they react to an error? When do they switch tools? What will they do when the obvious way to complete a task is blocked?</p>
 <p>Understanding those decisions helps predict where an agent will go next. A document, a website, or an archive can influence the environment it works in and the choices it makes.</p>
 <p>The impact I care about is compromising the agent&rsquo;s computer. Once an attacker gets code execution there, the files, credentials, tools, and network access available to that process become relevant.</p>
@@ -267,7 +271,7 @@
 <p>The CTFs were also really fun to play. Shout-out to Mike Takahashi and Stav Cohen (plus anyone else involved in building and running the CTF). Having four NVIDIA DGX Spark systems as prizes was very fitting.</p>
 <p><strong>I think Prompt2Pwn has set a new standard here.</strong> 🙂</p>
 <p><a href="/blog/images/2026/prompt2pwn/408A4447-large.jpg"><img src="/blog/images/2026/prompt2pwn/408A4447-web.jpg" alt="An NVIDIA DGX Spark being handed to a winner on stage."></a></p>
-<p>An NVIDIA DGX Spark for the winners.</p>
+<p><em>An NVIDIA DGX Spark for the winners.</em></p>
 <p>And also, the artwork of the conference was top-notch. Look at that poster in the back of the stage!</p>
 <p><a href="/blog/images/2026/prompt2pwn/408A4535-large.jpg"><img src="/blog/images/2026/prompt2pwn/408A4535-web.jpg" alt="Some of the hackers at Prompt2Pwn in Oakland."></a></p>
 <p><em>Some of the elite and wonderful folks at Prompt2Pwn.</em></p>
@@ -298,6 +302,7 @@ Johann.</p>
 <li><a href="/blog/posts/2026/hijacking-litellm-for-fun-and-profit/">LLM Heist: Hijacking LiteLLM for Traffic Interception, Key Theft, and Tool-Call Injection</a></li>
 <li><a href="https://www.criticalthinkingpodcast.io/ctbb-live-at-prompt2pwn/">Critical Thinking - Bug Bounty Podcast, episode 203: Live at Prompt2Pwn</a></li>
 <li><a href="https://www.buzzsprout.com/2634323/episodes/20210979-the-security-debt-collector-w-johann-rehberger">In the Wild: The Security Debt Collector with Johann Rehberger</a></li>
+<li><a href="/blog/posts/2026/given-enough-agents-all-bugs-become-shallow/">Given Enough Agents All Bugs Become Shallow</a></li>
 </ul>
 
   </section>
